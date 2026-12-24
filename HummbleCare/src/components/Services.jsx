@@ -75,12 +75,9 @@ function Services() {
           loved ones need to live comfortably and safely at home and community.
         </p>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-7 sm:mt-10 px-5 sm:px-10 gap-3 sm:gap-5">
-          {services.map((service,i) => (
-            <div
-              key={i}
-              className={`h-full ${i === services.length - 1 ? "md:col-span-2 lg:col-span-1 lg:col-start-2" : ""}`}
-            >
+        <div className="mx-auto mt-7 grid w-full max-w-7xl grid-cols-1 gap-3 px-5 sm:mt-10 sm:grid-cols-2 sm:gap-5 sm:px-10 lg:grid-cols-3">
+          {services.map((service) => (
+            <div key={service.title} className="h-full">
               <ServiceCard
                 Icon={service.icon}
                 title={service.title}
