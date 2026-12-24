@@ -1,205 +1,187 @@
 import { Send } from "lucide-react";
-import RoundedIconBtn from "./RoundedIconBtn";
 import { useState } from "react";
 import emailjs from "@emailjs/browser";
+import RoundedIconBtn from "./RoundedIconBtn";
 
+function InformationForm() {
+  const [selected, setSelected] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [mobile, setMobile] = useState("");
+  const [email, setEmail] = useState("");
+  const [info, setInfo] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState("");
 
-function InformaionForm() {
+  const handleForm = async (event) => {
+    event.preventDefault();
 
-const [open,setOpen] = useState(false);
-const [selected,setSelected] = useState("");
-const [fullName,setFullName] = useState("");
-const [mobile, setMobile] = useState("");
-const [email,setEmail] = useState("");
-const [info,setInfo] = useState("");
-const [isSending,setIsSending] = useState(false);
-const [status,setStatus] = useState("");
-
-
-
-const handleForm = async () => {
-
-  console.log("Email: "+email)
-  console.log("Mobile: "+mobile)
-  console.log("Full Name: "+fullName)
-  console.log("Info: "+info)
-  console.log("Urgency: "+selected)
-  const templateParams = {
-      name: fullName,       // matches {{name}}
-      user_email: email,    // matches {{user_email}}
-      mobile: mobile,
-      message: info,
-      urgency: selected,
-    };
-
-     if (!fullName || !email || !mobile || !info || !selected) {
-    alert("Please fill in all required fields.");
-    return;
-  }
-
-  // Simple email regex validation
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailRegex.test(email)) {
-    alert("Please enter a valid email address.");
-    return;
-  }
-
-  const mobileRegex = /^\d{8,15}$/;
-  if (!mobileRegex.test(mobile)) {
-    alert("Please enter a valid mobile number (8-15 digits).");
-    return;
-  }
-
-  const serviceId = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID;
-  const templateId = import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID;
-  const publicKey = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY;
-
-  if (!serviceId || !templateId || !publicKey) {
-    setStatus("Email service is not configured.");
-    return;
-  }
-
-  setIsSending(true);
-  setStatus("");
-
-  try {
-    await emailjs.send(serviceId, templateId, templateParams, publicKey);
-    setStatus("Information request sent successfully.");
-  } catch (error) {
-    console.error("EmailJS failed:", error);
-    if (error?.text?.includes("Gmail_API") || error?.status === 412) {
-      setStatus("Email provider connection failed. Please reconnect the Gmail service in EmailJS.");
-    } else {
-      setStatus("Unable to send the request. Please try again.");
+    if (!fullName.trim() || !email.trim() || !mobile.trim() || !info.trim() || !selected) {
+      setStatus("Please complete all required fields.");
+      return;
     }
-  } finally {
-    setIsSending(false);
-  }
-}
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      setStatus("Please enter a valid email address.");
+      return;
+    }
+
+    const mobileDigits = mobile.replace(/\D/g, "");
+    if (mobileDigits.length < 8 || mobileDigits.length > 15) {
+      setStatus("Please enter a valid phone number.");
+      return;
+    }
+
+    const serviceId = import.meta.env.VITE_APP_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus("Email service is not configured.");
+      return;
+    }
+
+    setIsSending(true);
+    setStatus("");
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: fullName,
+          user_email: email,
+          mobile,
+          message: info,
+          urgency: selected,
+        },
+        publicKey,
+      );
+      setStatus("Information request sent successfully.");
+    } catch (error) {
+      console.error("EmailJS failed:", error);
+      if (error?.text?.includes("Gmail_API") || error?.status === 412) {
+        setStatus("Email provider connection failed. Please reconnect the Gmail service in EmailJS.");
+      } else {
+        setStatus("Unable to send the request. Please try again.");
+      }
+    } finally {
+      setIsSending(false);
+    }
+  };
+
+  const fieldClassName =
+    "mt-1.5 block min-h-11 w-full rounded-lg border border-gray-300 bg-gray-50 px-3 py-2.5 text-base text-gray-900 focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-green-600/20";
+  const labelClassName = "block text-sm font-medium text-gray-800 sm:text-base";
 
   return (
-    <div className="bg-white shadow-xl border-[1.5px] border-green-200 w-full sm:w-7/12 p-5 sm:p-10 rounded-2xl">
-      <p className="text-xl sm:text-2xl font-medium">Care Information Request</p>
-      <div className="text-md sm:text-xl text-gray-800 font-medium">
-        <div className="sm:flex justify-between">
-          <div className="w-full sm:pr-10">
-            <p className="mt-5 sm:mt-10">Full Name *</p>
-            <div className="mt-1 sm:mt-2">
-              <input
-                type="text"
-                onChange={(e)=>(
-                   setFullName(e.target.value) 
-                )}
-                id="default-input"
-                placeholder="Enter Full Name"
-                className="bg-gray-50 border border-gray-300 text-gray-900 text-sm sm:text-lg rounded-lg focus:outline-none focus:border-[1.5px] focus:ring-green-500 focus:border-green-500 block w-full p-2.5"
-              />
-            </div>
-          </div>
-          <div className="w-full">
-            <p className="mt-3 sm:mt-10">Phone Number *</p>
-            <div className="mt-1 sm:mt-2">
-              <input
-                type="text"
-                id="default-input"
-                onChange={(e)=>(
-                   setMobile(e.target.value) 
-                )}
-                placeholder="Phone Number"
-                className="bg-gray-50 border border-gray-300 text-gray-900 text-sm sm:text-lg rounded-lg focus:outline-none focus:border-[1.5px] focus:ring-green-500 focus:border-green-500 block w-full p-2.5"
-              />
-            </div>
-          </div>
-        </div>
-        <div className="w-full">
-          <p className="mt-4 sm:mt-8">Email Address *</p>
-          <div className="mt-1 sm:mt-2">
+    <div className="w-full rounded-2xl border border-green-200 bg-white p-5 shadow-md sm:w-7/12 sm:p-8">
+      <h3 className="text-lg font-semibold text-gray-900 sm:text-xl">
+        Care Information Request
+      </h3>
+      <form className="mt-5 space-y-4 sm:mt-6 sm:space-y-5" onSubmit={handleForm}>
+        <div className="grid gap-4 sm:grid-cols-2 sm:gap-5">
+          <div>
+            <label className={labelClassName} htmlFor="full-name">
+              Full name *
+            </label>
             <input
+              autoComplete="name"
+              className={fieldClassName}
+              id="full-name"
+              onChange={(event) => setFullName(event.target.value)}
+              placeholder="Enter your full name"
+              required
               type="text"
-              id="default-input"
-
-                onChange={(e)=>(
-                   setEmail(e.target.value) 
-                )}
-              placeholder="Please enter email"
-              className="bg-gray-50 border border-gray-300 text-gray-900 text-sm sm:text-lg rounded-lg focus:outline-none focus:border-[1.5px] focus:ring-green-500 focus:border-green-500 block w-full p-2.5"
+              value={fullName}
             />
           </div>
-<div className="w-full">
-  <p className="mt-4 sm:mt-8">Urgency level *</p>
-  
-  <div className="relative mt-1 sm:mt-2">
-    <button
-      type="button"
-      className="bg-gray-50 border border-gray-300 text-gray-900 text-sm sm:text-lg rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 block w-full px-4 py-2.5 text-left flex justify-between items-center"
-      onClick={() => setOpen(!open)}
-    >
-      {selected || "Select urgency"}
-      <svg
-        className={`w-3 h-3 transition-transform ${open ? "rotate-180" : ""}`}
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 10 6"
-      >
-        <path
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="2"
-          d="m1 1 4 4 4-4"
-        />
-      </svg>
-    </button>
-
-    {open && (
-      <div className="absolute mt-1 z-10 w-full bg-white border border-gray-200 rounded-lg shadow-lg">
-        <ul className="py-2 text-gray-700 text-sm sm:text-lg">
-          {["Immediate (within 24 hours)", "Within a week", "Within a month", "Future Planning"].map((option) => (
-            <li key={option}>
-              <button
-                type="button"
-                className="w-full text-left px-4 py-2 hover:bg-gray-100 rounded-lg"
-                onClick={() => {
-                  setSelected(option);
-                  setOpen(false);
-                }}
-              >
-                {option}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
-    )}
-  </div>
-</div>
-
-
-          <div className="w-full">
-            <p className="mt-4 sm:mt-8">Additional Information *</p>
-            <div className="mt-1 sm:mt-2">
-              <textarea
-                id="message"
-                rows="4"
-
-                onChange={(e)=>(
-                   setInfo(e.target.value) 
-                )}
-                className="bg-gray-50 border border-gray-300 text-gray-900 text-sm sm:text-lg rounded-lg focus:outline-none focus:border-[1.5px] focus:ring-green-500 focus:border-green-500 block w-full p-2.5 resize-none"
-                placeholder="Tell us about your specific care needs, schedule preferences, or any questions you have..."
-              ></textarea>
-            </div>
+          <div>
+            <label className={labelClassName} htmlFor="phone-number">
+              Phone number *
+            </label>
+            <input
+              autoComplete="tel"
+              className={fieldClassName}
+              id="phone-number"
+              inputMode="tel"
+              onChange={(event) => setMobile(event.target.value)}
+              placeholder="e.g. 04xx xxx xxx"
+              required
+              type="tel"
+              value={mobile}
+            />
           </div>
-          <div className="mt-5 sm:mt-10">
-            <RoundedIconBtn onClick={handleForm} Icon={Send} label={isSending ? "Sending..." : "Send Information Request"} disabled={isSending}/>
-          </div>
-          {status && (
-            <p className="mt-4 text-center text-sm sm:text-lg text-gray-700">{status}</p>
-          )}
         </div>
-      </div>
+
+        <div>
+          <label className={labelClassName} htmlFor="email-address">
+            Email address *
+          </label>
+          <input
+            autoComplete="email"
+            className={fieldClassName}
+            id="email-address"
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@example.com"
+            required
+            type="email"
+            value={email}
+          />
+        </div>
+
+        <div>
+          <label className={labelClassName} htmlFor="urgency">
+            When do you need support? *
+          </label>
+          <select
+            className={fieldClassName}
+            id="urgency"
+            onChange={(event) => setSelected(event.target.value)}
+            required
+            value={selected}
+          >
+            <option disabled value="">
+              Select a timeframe
+            </option>
+            <option>Immediate (within 24 hours)</option>
+            <option>Within a week</option>
+            <option>Within a month</option>
+            <option>Future planning</option>
+          </select>
+        </div>
+
+        <div>
+          <label className={labelClassName} htmlFor="message">
+            How can we help? *
+          </label>
+          <textarea
+            className={`${fieldClassName} min-h-28 resize-y`}
+            id="message"
+            onChange={(event) => setInfo(event.target.value)}
+            placeholder="Tell us briefly about the support you are looking for."
+            required
+            rows={4}
+            value={info}
+          />
+        </div>
+
+        <div className="pt-1">
+          <RoundedIconBtn
+            disabled={isSending}
+            Icon={Send}
+            label={isSending ? "Sending..." : "Send information request"}
+            type="submit"
+          />
+        </div>
+        {status && (
+          <p aria-live="polite" className="text-sm text-gray-700" role="status">
+            {status}
+          </p>
+        )}
+      </form>
     </div>
   );
 }
 
-export default InformaionForm;
+export default InformationForm;

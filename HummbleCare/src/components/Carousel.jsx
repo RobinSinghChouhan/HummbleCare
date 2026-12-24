@@ -56,10 +56,10 @@ function Carousel() {
         <div className="z-20 text-white w-fit">
         
             <div className="transition-opacity duration-1000 ease-in-out ">
-          <p className="text-xl sm:text-3xl font-medium  ">
+          <p className="text-lg sm:text-2xl font-medium">
             {labels[index].title}
           </p>
-          <p className="text-xl sm:text-2xl mt-2 opacity-80 text-green-100 pr-5 sm:pr-0">
+          <p className="text-base sm:text-lg mt-2 opacity-80 text-green-100 pr-5 sm:pr-0">
             {labels[index].description}
           </p>
           </div>

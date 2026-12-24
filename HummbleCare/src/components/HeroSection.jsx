@@ -4,7 +4,25 @@ import RoundedIconBtn from "./RoundedIconBtn";
 import RoundedBtn from "./RoundedBtn";
 import IconLabel from "./IconLabel";
 import Carousel from "./Carousel";
+import { useEffect, useState } from "react";
+import { Typewriter } from "react-simple-typewriter";
+
+const rotatingValues = ["Dignity", "Respect", "Compassion", "Confidence"];
+
 function HeroSection() {
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(
+    () => typeof window !== "undefined"
+      && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = (event) => setPrefersReducedMotion(event.matches);
+
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
   return (
     <section className="sm:px-0 pt-15 sm:pt-25 relative bg-gradient-to-br from-green-50 via-white to-green-50 overflow-hidden overflow-x-hidden ">
     <div className="absolute inset-0 pointer-events-none">
@@ -15,12 +33,30 @@ function HeroSection() {
 <div className="mx-5 relative sm:px-10 pb-5 sm:pb-10 sm:w-2xl ">
      
       <img src="/ndis_logo.jpg" className="h-10 sm:h-16 ml-2"/>
-      <div className="mt-2 sm:mt-6 text-5xl sm:text-6xl font-semibold">
+      <div className="mt-2 sm:mt-6 text-[2.375rem] sm:text-[3.25rem] font-semibold">
         <p className=""> Supporting Every</p>
-        <p className="text-green-500 my-2 sm:my-4">Ability with Dignity</p>
+        <p className="text-green-500 my-2 sm:my-4">
+          Ability with{" "}
+          <span aria-hidden="true">
+            {prefersReducedMotion ? (
+              rotatingValues[0]
+            ) : (
+              <Typewriter
+                cursor
+                cursorStyle="|"
+                delaySpeed={2150}
+                deleteSpeed={35}
+                loop
+                typeSpeed={65}
+                words={rotatingValues}
+              />
+            )}
+          </span>
+          <span className="sr-only">dignity, respect, choice, and freedom</span>
+        </p>
         <p className="">at Home & Beyond</p>
       </div>
-      <p className="  text-gray-800 mt-5 sm:mt-10 text-md sm:text-xl mb-5 sm:mb-10 ">
+      <p className="text-gray-800 mt-5 sm:mt-8 text-base sm:text-lg mb-5 sm:mb-8">
         Professional disability support services designed to empower individuals, promoting dignity, independence, and peace of mind for families.
       </p>
       <div className="flex gap-2 sm:gap-5 mr-5 sm:mr-0">

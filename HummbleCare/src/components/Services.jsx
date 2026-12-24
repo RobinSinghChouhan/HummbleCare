@@ -1,4 +1,4 @@
-import { Activity, Briefcase, Heart, HeartPulse, Home, Shield, Stethoscope, Users } from "lucide-react";
+import { Activity, Briefcase, Heart, Home, Shield, Stethoscope, Users } from "lucide-react";
 import FilledIconLabel from "./FilledIconLabel";
 import ServiceCard from "./ServiceCard";
 
@@ -58,35 +58,29 @@ const services = [
       "Specialised Supported Employment",
     ],
   },
-  {
-    icon: HeartPulse,
-    title: "Allied Health",
-    description: "Therapeutic supports to improve wellbeing and independence.",
-    points: [
-      "Behaviour Support",
-      "Speech Specialist",
-    ],
-  },
 ];
 
 
 function Services() {
   return (
-    <section id="services" className="py-5 sm:py-20 h-fit scroll-mt-20">
+    <section id="services" className="py-5 sm:py-16 h-fit scroll-mt-20">
       <div className="flex flex-col items-center justify-items-center">
         <FilledIconLabel Icon={Shield} label={"Our Services"} />
 
-        <p className="mt-4 sm:mt-8 text-2xl sm:text-5xl font-semibold">
+        <p className="mt-4 sm:mt-8 text-2xl sm:text-4xl font-semibold">
           Comprehensive Care Solutions
         </p>
-        <p className="px-5 mt-4 sm:mt-8 text-md sm:text-xl w-full sm:w-200 text-center text-gray-700">
+        <p className="px-5 mt-4 sm:mt-6 text-base sm:text-lg w-full sm:w-200 text-center text-gray-700">
           From personal care to medical support, we provide everything your
           loved ones need to live comfortably and safely at home and community.
         </p>
         
-        <div className="grid grid-cols-1 sm:grid-cols-3 mt-7 sm:mt-14 px-10 gap-2 sm:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mt-7 sm:mt-10 px-5 sm:px-10 gap-3 sm:gap-5">
           {services.map((service,i) => (
-            <div key={i} className={`h-full ${i === services.length - 1 ? "sm:col-start-2" : ""}`}>
+            <div
+              key={i}
+              className={`h-full ${i === services.length - 1 ? "md:col-span-2 lg:col-span-1 lg:col-start-2" : ""}`}
+            >
               <ServiceCard
                 Icon={service.icon}
                 title={service.title}

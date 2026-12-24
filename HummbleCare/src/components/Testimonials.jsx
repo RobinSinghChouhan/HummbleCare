@@ -91,26 +91,26 @@ function Testimonials() {
     }, [activeIndex]);
 
     return <div>
-        <div className="py-10 sm:py-20 flex flex-col items-center">
+        <div className="py-10 sm:py-16 flex flex-col items-center">
             <FilledIconLabel Icon={Star} label={"Testimonials"}/>
-            <p className="text-2xl sm:text-5xl font-semibold mt-5 sm:mt-10">What Families Say About Us</p>
-            <p className="text-center px-5 mt-4 sm:mt-8 text-md sm:text-xl text-gray-700">Real stories from families who trust us with their loved ones' care.</p>
-            <div className="relative mt-10 w-full">
+            <p className="text-2xl sm:text-4xl font-semibold mt-5 sm:mt-8">What Families Say About Us</p>
+            <p className="text-center px-5 mt-4 sm:mt-6 text-base sm:text-lg text-gray-700">Real stories from families who trust us with their loved ones' care.</p>
+            <div className="relative mt-8 w-full">
             <button
                 type="button"
                 aria-label="Previous review"
                 onClick={() => scrollToReview(activeIndex - 1)}
-                className="absolute left-2 sm:left-6 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white border border-green-200 p-2 sm:p-3 shadow-lg text-green-700 hover:bg-green-50"
+                className="absolute left-2 sm:left-6 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white border border-green-200 p-2 shadow-md text-green-700 hover:bg-green-50"
             >
-                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                <ChevronLeft className="w-5 h-5" />
             </button>
             <button
                 type="button"
                 aria-label="Next review"
                 onClick={() => scrollToReview(activeIndex + 1)}
-                className="absolute right-2 sm:right-6 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white border border-green-200 p-2 sm:p-3 shadow-lg text-green-700 hover:bg-green-50"
+                className="absolute right-2 sm:right-6 top-1/2 z-20 -translate-y-1/2 rounded-full bg-white border border-green-200 p-2 shadow-md text-green-700 hover:bg-green-50"
             >
-                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                <ChevronRight className="w-5 h-5" />
             </button>
             <div ref={trackRef} className="flex items-stretch gap-5 sm:gap-8 overflow-x-auto scroll-smooth snap-x snap-mandatory px-[9vw] sm:px-[34vw] py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {reviews.map((review,i)=>(
